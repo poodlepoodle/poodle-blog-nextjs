@@ -4,7 +4,7 @@ publishedAt: 2026. 01. 07
 description: 'TanStack Query v5 기준 useQuery 응답에서 Query Status와 Fetch Status를 구분하는 핵심 원리를 정리했습니다.'
 slug: 'query-status-and-fetch-status-in-usequery'
 tags: ['tanstack query', 'react']
-updatedAt: 2026. 04. 12
+updatedAt: 2026. 10. 04
 ---
 
 TanStack Query에서 제공하는 **useQuery()** 훅을 사용해 비동기 데이터를 요청하면,
@@ -57,7 +57,7 @@ const {
 
 ![Reddit "What Differences between Query Status and Fetch Status?"](/posts/query-status-and-fetch-status-in-usequery/reddit-what-differences-between-query-status-and-fetch-status.webp?width=600)
 
-> 저만 헷갈리는 부분은 아닌 듯합니다..! 특히 그러한 이유는…
+> 저만 헷갈렸던 부분은 아닌 듯합니다...! 특히 그러한 이유는...
 
 ### 각 버전을 거치며 상태 정의가 꾸준히 변경되어 왔습니다.
 
@@ -260,7 +260,7 @@ Fetch Status가 `paused`일 때는 네트워크 상태가 비활성화되어 요
 TanStack Query는 네트워크가 다시 연결되기를 감지할 수 있으므로,
 그동안 사용자에게 네트워크 연결을 확인해 달라는 메시지를 표시하도록 할 수 있습니다.
 
-> v3까지는 useQuery가 네트워크가 필요하지 않은 비동기 요청(ex: 무거운 Web Worker 요청 등)을 수행할 때도
+> v3까지는 useQuery가 네트워크가 필요하지 않은 비동기 요청(e.g. 무거운 Web Worker 요청)을 수행할 때도
 네트워크 상태에 따라 해당 요청이 중단되는 문제가 있었습니다.
 이제는 v4부터 도입된 [networkMode](https://tanstack.com/query/latest/docs/framework/react/guides/network-mode)
 옵션을 설정해 이러한 문제를 방지할 수 있습니다.
@@ -318,7 +318,7 @@ return (
 > "(번역) React Query의 장점 중 하나는 쿼리의 상태 필드에 쉽게 접근할 수 있다는 것입니다.
 이를 통해 쿼리가 로딩 중인지, 아니면 에러가 발생했는지를 즉각적으로 알 수 있습니다.
 라이브러리는 이를 위해 **내부 상태 머신**에서 파생된 여러 Boolean 플래그를 노출합니다.  
-…  
+...  
 여기서 주의할 점은 **`isFetching` 플래그는 내부 상태 머신의 일부가 아니라는 것**입니다.
 이 플래그는 요청이 진행 중('in-flight')일 때마다 true가 되는 추가적인 상태입니다.
 따라서 'fetching이면서 success'일 수 있고, 'fetching이면서 error'일 수도 있습니다.
@@ -488,7 +488,7 @@ v5로 넘어오며 TanStack Query 개발팀은 'loading' 상태가 가지는 모
 - useQuery의 상태 필드가 헷갈리는 이유는, 버전업 과정에서 실제로 많은 부분이 변경되었기 때문입니다.
 - 여러 모호한 시나리오(네트워크 중단, 백그라운드 요청 등)를 명확히 분리해 표현하기 위해 Query Status는 '데이터의 존재 여부'에,
 Fetch Status는 '요청 수행 상태'에 초점을 맞추고 있으며 두 상태 필드는 독립적인 관계를 가집니다.
-- 과거에는 타입스크립트 사용 시, 파생 플래그(ex: `isFetching`) 대신 상태를 나타내는 Union 값(ex: `fetchStatus`)을 활용하는 편이 권유되었으나,
+- 과거에는 타입스크립트 사용 시, 파생 플래그(e.g. `isFetching`) 대신 상태를 나타내는 Union 값(e.g. `fetchStatus`)을 활용하는 편이 권유되었으나,
 최신 버전의 타입스크립트에서는 파생 플래그에 대한 타입 추론 또한 잘 이루어지고 있습니다.
 - TanStack Query가 v5에 이르기까지 상태 필드에 대해 어떤 메이저한 변경 사항들이 있었는지를 인지한다면,
 다양한 버전을 배경으로 작성된 문서들을 참고하며 혼동이 오는 것을 방지할 수 있다고 생각합니다.
