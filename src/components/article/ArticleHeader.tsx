@@ -37,7 +37,7 @@ export const ArticleHeader = ({
           {publishedAt}
         </span>
         {isBlogPost && description && (
-          <span className="mt-[0.75rem] text-center text-sm font-normal break-keep text-gray-3">
+          <span className="mt-[1.25rem] text-center text-sm font-normal break-keep text-gray-3">
             {description}
           </span>
         )}
